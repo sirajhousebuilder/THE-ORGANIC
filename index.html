@@ -1,1 +1,189 @@
 
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE ORGANIC | Pure Nature. Pure Life.</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#fbfdf9;color:#203b2a;line-height:1.6}
+header{background:#fff;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;box-shadow:0 2px 12px #183b2010}
+.logo{font-size:25px;font-weight:800;color:#24643b;letter-spacing:2px}
+.logo span{display:block;font-size:10px;letter-spacing:4px;text-align:center;color:#9b8b56}
+nav a{color:#294a32;text-decoration:none;margin-left:20px;font-size:14px}
+.hero{padding:75px 7%;background:linear-gradient(110deg,#e8f2e6,#f8f8e9);display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.hero-text{max-width:520px}
+.hero h1{font-size:clamp(35px,6vw,58px);line-height:1.15;color:#205b35;margin:12px 0}
+.hero p{color:#536b58;margin:15px 0 25px}
+.tag{color:#a17c36;font-weight:bold;letter-spacing:2px;font-size:12px}
+.btn{display:inline-block;background:#28643d;color:white;padding:12px 23px;border:0;border-radius:5px;text-decoration:none;cursor:pointer;font-size:15px}
+.hero-art{font-size:120px;background:#fff;border-radius:50%;width:230px;height:230px;display:grid;place-items:center;box-shadow:0 15px 40px #234b2518}
+section{padding:55px 6%}
+.section-title{text-align:center;margin-bottom:30px}
+.section-title h2{font-size:30px;color:#245b36}
+.section-title p{color:#718174;font-size:14px}
+.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px}
+.cat{background:white;padding:20px 10px;text-align:center;border:1px solid #e7eee5;border-radius:10px;cursor:pointer}
+.cat:hover,.cat.active{background:#eaf3e9;border-color:#8aaf8d}
+.cat b{display:block;font-size:28px}
+.cat span{font-size:14px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.product{background:white;border:1px solid #e9eee7;border-radius:10px;overflow:hidden}
+.product-art{height:145px;display:grid;place-items:center;background:#eff5eb;font-size:65px}
+.product-info{padding:17px}
+.product-info h3{font-size:17px;margin-bottom:5px}
+.product-info p{font-size:13px;color:#788477;margin-bottom:13px}
+.product-info button{width:100%}
+.about{background:#edf4e9;text-align:center}
+.about p{max-width:650px;margin:12px auto;color:#5e705f}
+.contact{text-align:center}
+footer{background:#1f4c30;color:white;text-align:center;padding:28px 15px;font-size:13px}
+.cart-bar{position:fixed;right:18px;bottom:18px;background:#28643d;color:white;border:0;border-radius:30px;padding:13px 20px;cursor:pointer;z-index:20;box-shadow:0 4px 15px #0002}
+#cart{display:none;position:fixed;inset:0;background:#0007;z-index:30;align-items:center;justify-content:center;padding:15px}
+.cart-box{background:white;border-radius:12px;padding:23px;width:100%;max-width:460px;max-height:90vh;overflow:auto}
+.cart-box input,.cart-box textarea{width:100%;padding:11px;margin:7px 0 12px;border:1px solid #d8e1d6;border-radius:5px}
+.cart-row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #eee}
+.close{float:right;background:#eee;border:0;padding:6px 12px;cursor:pointer}
+@media(max-width:600px){nav a{margin-left:9px;font-size:12px}.hero{padding:48px 7%}.hero-art{width:150px;height:150px;font-size:80px;margin:auto}section{padding:42px 5%}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">THE ORGANIC<span>PURE NATURE. PURE LIFE.</span></div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#shop">Shop</a>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
+ </nav>
+</header>
+
+<div class="hero" id="home">
+ <div class="hero-text">
+  <div class="tag">WELCOME TO THE ORGANIC</div>
+  <h1>প্রকৃতির বিশুদ্ধতা<br>আপনার প্রতিদিনের জীবনে</h1>
+  <p>প্রাকৃতিক খাবার ও যত্নের পণ্য খুঁজুন এক জায়গায়। আপনার পছন্দের পণ্য বেছে নিন এবং অর্ডার করুন সহজেই।</p>
+  <a class="btn" href="#shop">পণ্য দেখুন →</a>
+ </div>
+ <div class="hero-art">🌿</div>
+</div>
+
+<section>
+ <div class="section-title">
+  <h2>আমাদের ক্যাটাগরি</h2>
+  <p>আপনার পছন্দের বিভাগ বেছে নিন</p>
+ </div>
+ <div class="categories" id="categories">
+  <div class="cat active" onclick="filterProducts('সব')"><b>🌱</b><span>সব পণ্য</span></div>
+  <div class="cat" onclick="filterProducts('মধু')"><b>🍯</b><span>মধু</span></div>
+  <div class="cat" onclick="filterProducts('ঘি')"><b>🧈</b><span>খাঁটি ঘি</span></div>
+  <div class="cat" onclick="filterProducts('তেল')"><b>🫙</b><span>সরিষার তেল</span></div>
+  <div class="cat" onclick="filterProducts('খেজুর')"><b>🌴</b><span>খেজুর</span></div>
+  <div class="cat" onclick="filterProducts('বাদাম')"><b>🥜</b><span>বাদাম</span></div>
+  <div class="cat" onclick="filterProducts('মসলা')"><b>🌶️</b><span>মসলা</span></div>
+  <div class="cat" onclick="filterProducts('স্কিনকেয়ার')"><b>🧴</b><span>স্কিনকেয়ার</span></div>
+ </div>
+</section>
+
+<section id="shop">
+ <div class="section-title">
+  <h2>আমাদের পণ্য</h2>
+  <p>আপনার পছন্দের পণ্য কার্টে যোগ করুন</p>
+ </div>
+ <div class="products" id="products"></div>
+</section>
+
+<section class="about" id="about">
+ <div class="section-title"><h2>THE ORGANIC সম্পর্কে</h2></div>
+ <p>THE ORGANIC-এ আপনাকে স্বাগতম। আমাদের লক্ষ্য হলো প্রাকৃতিক পণ্য সহজে আপনার কাছে পৌঁছে দেওয়া। পণ্যের বিস্তারিত ও মূল্য জানতে আমাদের সঙ্গে যোগাযোগ করুন।</p>
+</section>
+
+<section class="contact" id="contact">
+ <div class="section-title"><h2>যোগাযোগ করুন</h2><p>আপনার প্রশ্ন বা অর্ডারের জন্য আমাদের WhatsApp-এ মেসেজ দিন।</p></div>
+ <a class="btn" href="https://wa.me/8801875593502" target="_blank">WhatsApp-এ যোগাযোগ করুন</a>
+</section>
+
+<footer>
+ <h3>THE ORGANIC 🌿</h3>
+ <p>Pure Nature. Pure Life.</p>
+ <p>© 2026 THE ORGANIC. All Rights Reserved.</p>
+</footer>
+
+<button class="cart-bar" onclick="openCart()">🛒 Cart (<span id="count">0</span>)</button>
+
+<div id="cart">
+ <div class="cart-box">
+  <button class="close" onclick="closeCart()">বন্ধ করুন ✕</button>
+  <h2>আপনার Shopping Cart</h2>
+  <div id="cart-items"></div>
+  <h3 id="total" style="margin:15px 0">মোট পণ্য: 0</h3>
+  <h3>অর্ডারের তথ্য</h3>
+  <form onsubmit="sendOrder(event)">
+   <label>আপনার নাম</label>
+   <input id="customer" required placeholder="আপনার নাম লিখুন">
+   <label>মোবাইল নম্বর</label>
+   <input id="phone" required type="tel" placeholder="01XXXXXXXXX">
+   <label>সম্পূর্ণ ঠিকানা</label>
+   <textarea id="address" required placeholder="আপনার ঠিকানা লিখুন"></textarea>
+   <button class="btn" style="width:100%">WhatsApp-এ অর্ডার পাঠান</button>
+  </form>
+ </div>
+</div>
+
+<script>
+const products=[
+ {name:"প্রাকৃতিক মধু",cat:"মধু",icon:"🍯"},
+ {name:"খাঁটি ঘি",cat:"ঘি",icon:"🧈"},
+ {name:"ঘানিভাঙা সরিষার তেল",cat:"তেল",icon:"🫙"},
+ {name:"প্রিমিয়াম খেজুর",cat:"খেজুর",icon:"🌴"},
+ {name:"কাঠবাদাম ও কাজু",cat:"বাদাম",icon:"🥜"},
+ {name:"প্রাকৃতিক মসলা",cat:"মসলা",icon:"🌶️"},
+ {name:"প্রাকৃতিক স্কিনকেয়ার",cat:"স্কিনকেয়ার",icon:"🧴"}
+];
+let cart=[];
+function showProducts(list){
+ document.getElementById("products").innerHTML=list.map((p)=>{
+  let i=products.indexOf(p);
+  return `<div class="product">
+   <div class="product-art">${p.icon}</div>
+   <div class="product-info">
+    <h3>${p.name}</h3>
+    <p>${p.cat} বিভাগ</p>
+    <p><b>দাম জানতে যোগাযোগ করুন</b></p>
+    <button class="btn" onclick="addCart(${i})">কার্টে যোগ করুন</button>
+   </div></div>`;
+ }).join("");
+}
+function filterProducts(cat){
+ document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));
+ event.currentTarget.classList.add("active");
+ showProducts(cat==="সব"?products:products.filter(p=>p.cat===cat));
+}
+function addCart(i){cart.push(products[i]);updateCart();alert("পণ্যটি কার্টে যোগ হয়েছে!");}
+function updateCart(){
+ document.getElementById("count").textContent=cart.length;
+ document.getElementById("cart-items").innerHTML=cart.length?cart.map((p,i)=>`<div class="cart-row"><span>${p.icon} ${p.name}</span><button onclick="removeItem(${i})">বাদ দিন</button></div>`).join(""):"আপনার কার্ট খালি।";
+ document.getElementById("total").textContent="মোট পণ্য: "+cart.length+" টি (মূল্য WhatsApp-এ নিশ্চিত হবে)";
+}
+function removeItem(i){cart.splice(i,1);updateCart();}
+function openCart(){document.getElementById("cart").style.display="flex";updateCart();}
+function closeCart(){document.getElementById("cart").style.display="none";}
+function sendOrder(e){
+ e.preventDefault();
+ if(!cart.length){alert("আগে কার্টে পণ্য যোগ করুন।");return;}
+ let items=cart.map((p,i)=>(i+1)+". "+p.name).join("%0A");
+ let msg="THE ORGANIC - নতুন অর্ডার%0A%0Aপণ্যসমূহ:%0A"+items+
+ "%0A%0Aনাম: "+encodeURIComponent(document.getElementById("customer").value)+
+ "%0Aমোবাইল: "+encodeURIComponent(document.getElementById("phone").value)+
+ "%0Aঠিকানা: "+encodeURIComponent(document.getElementById("address").value)+
+ "%0A%0Aদয়া করে পণ্যের মূল্য ও ডেলিভারি নিশ্চিত করুন।";
+ window.open("https://wa.me/8801875593502?text="+msg,"_blank");
+}
+showProducts(products);
+updateCart();
+</script>
+</body>
+</html>
+
